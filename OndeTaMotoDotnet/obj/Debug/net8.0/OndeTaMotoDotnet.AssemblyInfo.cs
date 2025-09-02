@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("OndeTaMotoDotnet")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f0dea6a42684ac429449757446f0e962ff5d5c5f")]
 [assembly: System.Reflection.AssemblyProductAttribute("OndeTaMotoDotnet")]
 [assembly: System.Reflection.AssemblyTitleAttribute("OndeTaMotoDotnet")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

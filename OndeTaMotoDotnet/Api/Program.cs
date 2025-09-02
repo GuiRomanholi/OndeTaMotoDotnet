@@ -1,6 +1,7 @@
 using System.Reflection;
 using Microsoft.OpenApi.Models;
-
+using Microsoft.EntityFrameworkCore;
+using OndeTaMotoDotnet.Infrastructure.Persistence;
 
 namespace OndeTaMotoDotnet.Api
 {
@@ -9,15 +10,18 @@ namespace OndeTaMotoDotnet.Api
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
-
+            
+            builder.Services.AddDbContext<AppDbContext>(options =>
+                options.UseOracle(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             builder.Services.AddControllers();
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen(swagger =>
             {
-                swagger.SwaggerDoc("", new OpenApiInfo
+                swagger.SwaggerDoc("v1", new OpenApiInfo
                 {
                     Title = builder.Configuration["Swagger:Title"],
+                    Version = "v1",
                     Description = "CP4 - .NET",
                     Contact = new OpenApiContact
                     {
@@ -28,7 +32,10 @@ namespace OndeTaMotoDotnet.Api
                 var xmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
                 var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
 
-                swagger.IncludeXmlComments(xmlPath);
+                if (File.Exists(xmlPath))
+                {
+                    swagger.IncludeXmlComments(xmlPath);
+                }
             });
 
             var app = builder.Build();

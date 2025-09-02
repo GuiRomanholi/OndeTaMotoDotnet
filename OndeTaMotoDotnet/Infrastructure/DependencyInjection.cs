@@ -11,22 +11,18 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration config)
     {
-        // Connection string: appsettings.json -> "ConnectionStrings": { "Oracle": "..." }
         var cs = config.GetConnectionString("Oracle")
                  ?? throw new InvalidOperationException("Connection string 'Oracle' não encontrada.");
 
         services.AddDbContext<AppDbContext>(opt =>
         {
-            // Oracle EF Core provider
             opt.UseOracle(cs);
         });
-
-        // Repositórios
+        
         services.AddScoped<IUsuarioRepository, UsuarioRepository>();
         services.AddScoped<IMotoRepository, MotoRepository>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
-
-        // Services de caso de uso
+        
         services.AddScoped<UsuarioService>();
         services.AddScoped<MotoService>();
 
